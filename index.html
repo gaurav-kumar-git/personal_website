@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gaurav Kumar | Terminal</title>
+    <meta name="description" content="Gaurav Kumar's interactive terminal">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="matrix-canvas"></canvas>
+    <div id="crt-overlay"></div>
+    
+    <div id="profile-card">
+        <div class="card-header">[ TENSOR_CORE // SYS_ADMIN ]</div>
+        <pre id="ascii-art-portrait">                                             
+                  ;??%SSSS%%.                
+              S??S?SSS%S#######S             
+            %SSSS#S####SS########S           
+          +###SS?+;;;;+??SS#######S          
+          SSS?:,,,,:::::;;+?S######S         
+          ;S?;,,,,,,,,:::;;+?%SS###?         
+           ,;::;%S%?;:;?%SSSS#S%%##          
+           +::;;?SS?;,:SS?%##S#S%SS          
+          ;.,,,,;;;:,,:?%????%??%+S%%        
+          :,, ,.,,,,,,:?%%*;;;+??*SS%        
+           ,,,.,,,,;S+?#SS%;;+*%%?SS         
+            :,,,,,,,:;+*???%??%%?%?          
+             ,,,:;+;;;*%SS#SSSS%?            
+              ::::::;;+?%%SSSSS%             
+               .;;::::;??%SSSS%              
+                :;;;;*?%%SSSS#S              
+                ,,::;+%SS#SSSSS*#            
+             ?. ,,,,::;?%%S%SS%+##S          
+       .%%%%%?   ;,,:::;+?????;+######:      
++%%SSSSSS%%SS?     ;::;;;++; ;+?########S#SS;
+SSSSSSS%%%%%%%      +;;;;  .,;+##########S#S#
+SSSSSSSSSS%%%%+    :??+;+....;SS########SSS#S
+SS%SS%SSSS%%S%?  ????%SS##S?;%S#########SSSSS
+SSSSSSSSSSSS%S??, .??%S#S?:.:S###SS#####SSSSS
+SSSSSSSSSSSS%S??,   ?%#??, .SS#S#SS####SSSSSS
+%S%SSSSSSSSSSS??;. .%S#??,.?SSSSSSS###SSSSSSS</pre>
+        <div class="card-info">
+            <span class="label">NAME:</span> Gaurav Kumar<br>
+            <span class="label">ROLE:</span> M.Tech CS @ IITB<br>
+            <span class="label">STATUS:</span> ACTIVE
+        </div>
+        <div class="card-sig-header">AUTHORIZED SIGNATURE</div>
+        <pre id="ascii-signature">    █                                        
+                            █                
+      █ ███ █ █  █ █ █    ██     █    ██     
+  ██ █                                       
+                                             </pre>
+    </div>
+
+    <div id="terminal">
+        <div id="output"></div>
+        <div id="input-line">
+            <span class="prompt">gkumar@gpu-cluster:~#</span>
+            <input type="text" id="command-input" autocomplete="off" spellcheck="false" autofocus>
+            <span id="cursor"></span>
+        </div>
+    </div>
+
+    <div id="help-button" title="Need help?">[ ? ]</div>
+
+    <div id="neural-net-widget" title="Click for insights...">
+        <div id="nn-tips-container"></div>
+<pre class="nn-ascii">
+     O   O   O   O
+    / \ / \ / \ / \
+  O O O O O O O O O O
+    \ / \ / \ / \ /
+   O   O   O   O   O
+</pre>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

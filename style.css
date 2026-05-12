@@ -1,0 +1,345 @@
+:root {
+    --bg-color: #050505;
+    --text-color: #00ff41;
+    --prompt-color: #00ff41;
+    --error-color: #ff3333;
+    --link-color: #00aaff;
+    --font-family: 'Fira Code', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image: radial-gradient(circle at center, #111111 0%, #000000 100%);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    font-size: 16px;
+    line-height: 1.5;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    animation: crtFlicker 0.15s infinite;
+}
+
+@keyframes crtFlicker {
+    0% { opacity: 0.95; }
+    5% { opacity: 0.85; }
+    10% { opacity: 0.95; }
+    15% { opacity: 1; }
+    100% { opacity: 1; }
+}
+
+#matrix-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    opacity: 0.15;
+}
+
+#profile-card {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    width: 330px;
+    background: rgba(5, 5, 5, 0.85);
+    border: 1px solid var(--text-color);
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.2), inset 0 0 10px rgba(0, 255, 65, 0.1);
+    z-index: 20;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    backdrop-filter: blur(4px);
+    transition: all 0.3s ease;
+    animation: fadeIn 2s ease-in;
+}
+
+#profile-card:hover {
+    box-shadow: 0 0 25px rgba(0, 255, 65, 0.4), inset 0 0 15px rgba(0, 255, 65, 0.2);
+    transform: translateY(-2px);
+}
+
+.card-header, .card-sig-header {
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px dashed var(--text-color);
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    opacity: 0.8;
+}
+
+.card-sig-header {
+    margin-top: 15px;
+    border-top: 1px dashed var(--text-color);
+    border-bottom: none;
+    padding-top: 5px;
+    padding-bottom: 0;
+}
+
+#ascii-art-portrait {
+    font-size: 6px;
+    line-height: 6px;
+    color: var(--text-color);
+    white-space: pre;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+#ascii-signature {
+    font-size: 4px;
+    line-height: 4px;
+    color: var(--text-color);
+    white-space: pre;
+    text-align: center;
+    margin-top: 10px;
+    opacity: 0.9;
+}
+
+.card-info {
+    width: 100%;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.card-info .label {
+    opacity: 0.6;
+    display: inline-block;
+    width: 60px;
+}
+
+#crt-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 2px, 3px 100%;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+#terminal {
+    padding: 30px;
+    height: 100vh;
+    width: 100vw;
+    overflow-y: auto;
+    scrollbar-width: none; /* Firefox */
+    position: relative;
+    z-index: 10;
+}
+
+#terminal::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+#output {
+    margin-bottom: 10px;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+}
+
+.output-line {
+    margin-bottom: 5px;
+    opacity: 0;
+    animation: fadeIn 0.1s forwards;
+}
+
+.output-line a {
+    color: var(--link-color);
+    text-decoration: none;
+    text-shadow: 0 0 5px rgba(0, 170, 255, 0.5);
+}
+
+.output-line a:hover {
+    text-decoration: underline;
+}
+
+.command-echo {
+    color: white;
+}
+
+.ascii-art {
+    display: inline-block;
+    cursor: default;
+}
+
+.welcome-text {
+    display: inline-block;
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    transition: text-shadow 0.3s ease, color 0.3s ease;
+    cursor: pointer;
+}
+
+.welcome-text:hover {
+    color: #fff;
+    text-shadow: 0 0 10px var(--text-color), 0 0 20px var(--text-color), 0 0 40px var(--text-color), 0 0 80px var(--text-color);
+}
+
+#input-line {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-bottom: 40px;
+}
+
+.prompt {
+    color: var(--prompt-color);
+    font-weight: bold;
+    margin-right: 10px;
+    text-shadow: 0 0 5px rgba(0, 255, 65, 0.5);
+}
+
+#command-input {
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    font-family: var(--font-family);
+    font-size: 16px;
+    outline: none;
+    flex-grow: 1;
+    caret-color: transparent; /* Hide default caret to use our own */
+}
+
+/* Custom Cursor */
+#cursor {
+    display: inline-block;
+    width: 10px;
+    height: 1.2em;
+    background-color: var(--text-color);
+    animation: blink 1s step-end infinite;
+    position: absolute;
+    left: calc(100px); /* Will be positioned via JS */
+    pointer-events: none;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Neural Net Widget */
+#neural-net-widget {
+    position: absolute;
+    bottom: 50px;
+    right: 50px;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.nn-ascii {
+    margin: 0;
+    font-family: monospace;
+    color: var(--text-color);
+    font-size: 16px;
+    line-height: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease, text-shadow 0.3s ease;
+    opacity: 0.8;
+    animation: floatNet 4s ease-in-out infinite;
+}
+
+.nn-ascii:hover {
+    opacity: 1;
+    transform: scale(1.1);
+    text-shadow: 0 0 10px var(--text-color), 0 0 20px var(--text-color);
+}
+
+#nn-tips-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    margin-bottom: 15px;
+    max-width: 250px;
+}
+
+.nn-tip {
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid var(--text-color);
+    color: #fff;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-family: var(--font-family);
+    border-radius: 4px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.7), inset 0 0 5px var(--text-color);
+    animation: slideInRight 0.3s forwards, fadeOutTip 0.5s ease 9.5s forwards;
+    pointer-events: none;
+}
+
+.nn-tip .highlight {
+    color: var(--text-color);
+    font-weight: bold;
+}
+
+@keyframes floatNet {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeOutTip {
+    to { opacity: 0; transform: translateY(-10px); }
+}
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Help Button Easter Egg */
+#help-button {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    z-index: 50;
+    color: var(--text-color);
+    font-family: var(--font-family);
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    opacity: 0.3;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+#help-button:hover {
+    opacity: 1;
+    text-shadow: 0 0 10px var(--text-color), 0 0 20px var(--text-color);
+    transform: scale(1.1);
+}
+
+/* Specific Output Styling */
+.ascii-art {
+    color: #00ff41;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+}
+
+.error {
+    color: var(--error-color);
+    text-shadow: 0 0 5px rgba(255, 51, 51, 0.5);
+}
+
+.success {
+    color: #ffd700;
+}
